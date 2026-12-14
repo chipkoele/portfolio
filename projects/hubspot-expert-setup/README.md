@@ -58,6 +58,7 @@ flowchart LR
 | Closed deals | 15, of which 5 won → **win rate 33%** |
 | Inbound pipeline, top sources | Google Ads €346K · Capterra €168K · Webinar €66K |
 | Contacts in the nurture pool (persona, not yet MQL) | 26 |
+| SLA escalation, live test | Contact set to MQL Tue 24 Nov 13:35 → nobody called → "SLA missed" email Thu 26 Nov 13:37, exactly 2 business days later |
 
 The story in the data: **Webinar and Capterra convert best, Meta brings volume but no SQLs, Google Ads drives the most pipeline.**
 
@@ -72,6 +73,10 @@ The story in the data: **Webinar and Capterra convert best, Meta brings volume b
 | ![Contact after the handoff: owner and lead status set](../../assets/hubspot-expert-setup_handoff-contact-after.jpg) | ![Nurture email for the Commercial Director persona](../../assets/hubspot-expert-setup_nurture-email-daan1.png) |
 | Live test: contact after handoff | Nurture email 1 for Daan, with personalisation tokens |
 
+**Live proof of the SLA escalation.** I set a test contact to MQL and deliberately left the call task untouched. Two business days later, workflow 2 sent this email on its own:
+
+![HubSpot email "SLA missed: MQL not contacted after 2 days", sent by the MQL handoff workflow](../../assets/hubspot-expert-setup_sla-missed-email.png)
+
 More: [workflow 1 screenshot](../../assets/hubspot-expert-setup_workflow-mql-from-score.png) · [handoff task](../../assets/hubspot-expert-setup_handoff-task-created.jpg) · [dashboard v1](../../assets/hubspot-expert-setup_dashboard-v1.jpg) · [all 6 nurture emails](nurture-emails/nurture-copy.md)
 
 ## What I learned
@@ -79,6 +84,7 @@ More: [workflow 1 screenshot](../../assets/hubspot-expert-setup_workflow-mql-fro
 - **Developer test portals don't deliver marketing email** to anyone except the portal's own users. The nurture enrolled and branched correctly in a live test, but the send was blocked ("not allowed in a sandbox or developer test portal"). I verified the content with a test send instead. In a real portal this is a non-issue; in an interview it's a good story about reading error logs instead of guessing.
 - **HubSpot funnel reports are sequential.** Imported contacts that skip stages show ~0 conversion, so I reported stage conversion from "reached stage X or later" counts instead.
 - **Emails must be "saved for automation"** before a workflow can use them. I created the 6 emails through HubSpot's Marketing Email API and switched them to automated emails.
+- **A "Test" run is not a test.** HubSpot's workflow test is a dry run that doesn't change the record. The real proof was a live contact, a task nobody touched, and an escalation email two business days later.
 - **Turning automation on is a decision, not a click.** Enrolling existing records, re-enrollment and goals all change who gets what, and when.
 - **Agent Builder (Breeze)** is available in the test portal. Test runs are simulated, use no credits and don't write to the CRM, so agents can be prototyped for free; publishing and live runs need HubSpot Credits.
 
